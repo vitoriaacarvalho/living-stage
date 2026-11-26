@@ -13,7 +13,7 @@
   flex-direction: column;
   gap: var(--space-4);
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   padding: var(--space-6) var(--space-5);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
@@ -45,7 +45,7 @@
   justify-content: center;
   align-items: flex-end;
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   height: clamp(140px, 36vw, 216px);
 }
 
@@ -87,58 +87,64 @@
   }
 }
 
-/* Wide screens: the four sketches loosely stacked beside the card, as in the 640 × 800 design. */
+/* Wide screens: the card in the middle, the tall sketches at its sides, the wide ones above and below. */
 @media (min-width: 1080px) {
   .page {
-    flex-direction: row;
-    justify-content: center;
-    gap: var(--space-6);
-    padding-block: var(--space-5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(560px, 100%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      'left top right'
+      'left card right'
+      'left bottom right';
+    gap: var(--space-3) var(--space-5);
+    padding: var(--space-5);
   }
 
   .collage {
-    position: relative;
-    display: block;
-    width: min(640px, 80dvh);
-    max-width: none;
-    height: auto;
-    aspect-ratio: 640 / 800;
+    display: contents;
   }
 
+  /* contain: size keeps a sketch from stretching its track; it fills whatever room the card leaves. */
   .collage img {
-    position: absolute;
-    height: auto;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
     margin: 0;
+    contain: size;
+    object-fit: contain;
   }
 
   .arabesque {
-    left: 10%;
-    top: 3.75%;
-    width: 39%;
+    grid-area: left;
+    object-position: right center;
   }
 
+  .pointe {
+    grid-area: right;
+    object-position: left 60%;
+  }
+
+  /* Its floor lines tuck behind the card's empty top padding. */
   .cambre {
-    left: 39%;
-    top: 0.75%;
-    width: 62.5%;
+    grid-area: top;
+    height: calc(100% + var(--space-7));
+    object-position: center bottom;
   }
 
   .reverence {
     display: block;
-    left: 11%;
-    top: 39.75%;
-    width: 68.75%;
-  }
-
-  .pointe {
-    left: 68.75%;
-    top: 64%;
-    width: 29%;
+    grid-area: bottom;
+    object-position: center top;
   }
 
   .card {
     position: relative;
     z-index: 1;
-    flex: none;
+    grid-area: card;
+    max-width: none;
+    gap: var(--space-5);
+    padding: var(--space-7);
   }
 }
