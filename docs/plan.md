@@ -290,7 +290,7 @@ The build is split into small plans that each fit a sitting or two. Work top to 
 
 **Every plan ships its UI.** When a plan starts, check the design system for the screens it touches. A plan with a screen builds that screen to the design in the same plan, never as plain HTML to style later, and its "Done when" is checked in the browser against the design. Order the slices so the screen appears early: the first API route, then its screen, then the next route and its screen, so each sitting ends with something visible. Small sub-slices can stay backend-only.
 
-A plan that needs more than its entry here (decisions, data model, commit slices) gets its own file in `docs/features/` (e.g. `1.2-auth.md`). Those files hold detail only: any decision that changes this plan is copied here too, and this file wins where they differ.
+A plan that needs more than its entry here (decisions, data model, commit slices) gets its own file in `docs/features/` (e.g. `7.2-pdf-export.md`). Those files hold detail only: any decision that changes this plan is copied here too, and this file wins where they differ. A feature file is deleted once its plan is ✅.
 
 How to read a plan:
 
@@ -398,20 +398,20 @@ First milestone to show real teachers.
 - ✅ **7.1 Presentation mode** · after 2.7
   - Done when: Full-screen stage readable on a TV; step or play continuously
   - Requirements: G1, G2, G3 · Screens: `PresentationMode`, `Toolbar`
-  - Note: the toolbar's Present tool opens it full screen at the selected figure; X, Escape or leaving full screen goes back to the figure shown. Next plays the move into the next figure, Previous jumps back; dots and labels grow with the stage, but a crowded dance caps them at 80% of its tight spacing (see `docs/features/7.1-presentation-mode.md`). Counts, speed, loop and the timeline wait for music
+  - Note: the toolbar's Present tool opens it full screen at the selected figure; X, Escape or leaving full screen goes back to the figure shown. Next plays the move into the next figure, Previous jumps back; dots and labels grow with the stage, but a crowded dance caps them at 80% of its tight spacing. Counts, speed, loop and the timeline wait for music
 - ✅ **8.2 iPhone editor** · after 2.4
   - Done when: Quick edits work on iPhone; landscape hint for heavy editing
   - Requirements: K3 · Screens: `DanceEditorIPhone`
-  - Note: a compact title bar, a full-bleed stage (393 px wide, was about 205), icon-only controls and the cast in a bottom sheet in portrait; in landscape the stage sits beside the tools; a dismissible hint suggests landscape for heavy editing. Details in `docs/features/8.2-iphone-editor.md`
+  - Note: a compact title bar, a full-bleed stage (393 px wide, was about 205), icon-only controls and the cast in a bottom sheet in portrait; in landscape the stage sits beside the tools; a dismissible hint suggests landscape for heavy editing
 
 ### After the MVP
 
-In build order: music first, then undo and redo, then the metre grid and smart guides, then PDF export. Each has its own file in `docs/features/`. Everything else that used to be here was dropped in Nov 2026 (see §1).
+In build order: music first, then undo and redo, then the metre grid and smart guides, then PDF export. Everything else that used to be here was dropped in Nov 2026 (see §1).
 
 - ✅ **4.1 Audio upload** · after 2.3
   - Done when: Upload a 30 MB MP3 and reuse it in a second dance; a dance's duration and the show's running time come from its song
   - Requirements: E1, E7
-  - Checked on 23 Nov 2026 (driven, Chrome at iPad size): a 30.00 MB MP3 uploaded from the editor's Music panel and read as 13:06; a second dance picked the same song; on the show page both rows showed 13:06 from the song beside a typed 3:00, and the total was 29min 13s. Song files live in SeaweedFS locally (R2 in production); details in `docs/features/4-music.md`
+  - Checked on 23 Nov 2026 (driven, Chrome at iPad size): a 30.00 MB MP3 uploaded from the editor's Music panel and read as 13:06; a second dance picked the same song; on the show page both rows showed 13:06 from the song beside a typed 3:00, and the total was 29min 13s. Song files live in SeaweedFS locally (R2 in production)
 - ✅ **4.2 Waveform** · after 4.1
   - Done when: Waveform and playhead open instantly on reload
   - Requirements: E2, E8 · Screens: `Timeline`
@@ -419,17 +419,17 @@ In build order: music first, then undo and redo, then the metre grid and smart g
 - ✅ **4.5 Playing to the music** · after 4.2, 2.7
   - Done when: Play, pause, scrub, Repeat figure and 0.5× / 0.75× / 1× work on the song, and the stage stays in sync with it at every speed and after scrubbing, in the editor and in presentation mode
   - Requirements: E4, E5, E6 · Screens: `Timeline`, `PresentationMode`
-  - Note: 4.3 Transport was merged into 4.5 on 24 Nov 2026, so the song and the dancers always share one clock. Each figure is pinned to its own moment in the song; moving one never moves the others. Decisions and slices in `docs/features/4-music.md`
+  - Note: 4.3 Transport was merged into 4.5 on 24 Nov 2026, so the song and the dancers always share one clock. Each figure is pinned to its own moment in the song; moving one never moves the others
   - Checked on 24 Nov 2026 (driven, Chrome at iPad size): one dancer crossing 9.6 m between pins at 0, 3, 9 and 10 s of a 40 s song, sampled about 90 times a run against the song's own time: in the editor off by a median of 1–2 cm and at worst 12 cm at 1×, 10 cm at 0.75× and 6 cm at 0.5× (one screen frame on the fastest move); scrubbed and paused, exactly in place; playing on after a scrub, at worst 7 cm; in presentation mode at worst 15 cm at 1× and 1 cm at 0.5×. Half speed played 3 s of song in 6 s. The 40-dancer iPad measurement of 2.7 is still to do and applies here too
 - ✅ **2.6 Undo and redo** · after 2.4
   - Done when: Undo/redo per figure
   - Requirements: C12 · Screens: `Toolbar`
-  - Note: moving dancers, paths, and a figure's name, move time and moment in the song can be undone; adding, duplicating, reordering and deleting figures and cast changes can't. Details in `docs/features/2.6-undo-redo.md`
+  - Note: moving dancers, paths, and a figure's name, move time and moment in the song can be undone; adding, duplicating, reordering and deleting figures and cast changes can't
   - Checked on 24 Nov 2026 (driven, headless Chrome at iPad, iPhone and desktop sizes): a dancer nudged twice went back one step on Undo and one more on Ctrl+Z, forward on Shift+Ctrl+Z and Redo, and Redo then turned off; each step was saved, so a reload kept it, and the history started empty again
 - ✅ **2.9 Metre grid and smart guides** · after 2.4
   - Done when: In the editor, Guides shows a 1 m grid; with Snap on, a dragged dancer lines up with another dancer or lands at an equal gap, with a line showing why
   - Requirements: C15, C16, C17 · Screens: `Stage`
-  - Note: Snap drives it all and works with Guides off (dancers only); the grid shows in the editor only. Details in `docs/features/2.9-grid-and-smart-guides.md`
+  - Note: Snap drives it all and works with Guides off (dancers only); the grid shows in the editor only
   - Checked on 24 Nov 2026 (driven, headless Chrome at 1194 × 834, 393 × 852 and 1440 × 900): Guides drew 12 metre lines under the 6 guide lines in the editor. With Snap on and Guides off, a dancer dragged to 9.08 m across lined up at 9 m under a second dancer with one line; dragged near the next spot after two dancers 2 m apart, she landed exactly there with "2 m" on both halves of a dashed line; dropped between two dancers 2 m apart, she landed in the middle with "1 m" on each half. The lines went on drop. With Guides on and nobody to line up with, she took the quarter line. No errors, no sideways scroll
 - ⬜ **7.2 PDF export** · after 2.3
   - Done when: Printable PDF, one figure per page, made in the browser
